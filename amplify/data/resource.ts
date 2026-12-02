@@ -17,7 +17,7 @@ const schema = a.schema({
       })
     )
     .handler(a.handler.function(contactEmail))
-    .authorization(allow => [allow.publicApiKey(), allow.guest()]),
+    .authorization(allow => [allow.guest()]),
 });
 
 export type Schema = ClientSchema<typeof schema>;
@@ -26,6 +26,7 @@ export const data = defineData({
   name: 'portfolio',
   schema,
   authorizationModes: {
-    defaultAuthorizationMode: 'apiKey',
+    // Guest access through the Cognito identity pool: unlike an API key, it never expires.
+    defaultAuthorizationMode: 'identityPool',
   },
 });

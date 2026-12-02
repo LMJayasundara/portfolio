@@ -5,4 +5,4 @@ import type { Schema } from '@/amplify/data/resource';
 
 Amplify.configure(outputs, { ssr: true });
 
-export const client = generateClient<Schema>({ authMode: 'apiKey' });
+export const client = generateClient<Schema>({ authMode: 'identityPool' });
