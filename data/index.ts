@@ -6,36 +6,79 @@ export type ExperienceRole = {
 
 export type Experience = {
   company: string;
+  location?: string;
   workMode?: string;
+  /** The present job: drawn with a filled volt dot on the timeline. */
+  current?: boolean;
   roles: ExperienceRole[];
   technologies: string[];
   image?: string;
   link?: string;
 };
 
+export type ProjectLink = {
+  label: string;
+  href: string;
+};
+
 export type Project = {
   title: string;
+  /** One line, used in the hero's product list. */
+  tagline?: string;
+  /** Other names people search for; used in structured data and llms.txt. */
+  aka?: string[];
+  /** Mono label at the top of the card, e.g. a domain or a version. */
+  label?: string;
   description: string;
   tech: string[];
+  /** Public repository. Leave empty for private work. */
   github?: string;
+  /** Live site or preview. Leave empty when there is none. */
   demo?: string;
+  /** npm package name; shows an install line and an npm link. */
+  npm?: string;
+  /** Any other public links, such as docs or a store listing. */
+  links?: ProjectLink[];
 };
 
 export type HeroContent = {
+  status: string;
+  /** Rendered as: {lead} <strong>{focus}</strong> on <mark>{highlight}</mark>. */
+  role: { lead: string; focus: string; highlight: string };
+  location: string;
   bio: string;
 };
 
-export type ContactContent = {
+export type SectionContent = {
   heading: string;
   description: string;
 };
 
+export type ContactContent = SectionContent;
+
 export const heroContent: HeroContent = {
-  bio: [
-    'Results-oriented Software Engineer with 4+ years of experience specializing in full-stack development, AWS serverless architecture, and AI agent integration.',
+  status: 'Open to new opportunities',
+  role: {
+    lead: 'Senior Software Engineer building',
+    focus: 'full-stack products',
+    highlight: 'AWS serverless & AI agents',
+  },
+  location: 'Colombo, Sri Lanka',
+  bio: 'Results-oriented Software Engineer with 4+ years of experience specializing in full-stack development, AWS serverless architecture, and AI agent integration.',
+};
+
+export const careerContent: SectionContent = {
+  heading: 'Career & works',
+  description: [
     'Proficient in JavaScript, TypeScript, and Python with deep expertise in Node.js, Next.js, React, and NestJS. Experienced in building production-grade AI-powered applications using Amazon Bedrock, LangChain, and Hugging Face models.',
     'Strong background in cloud-native development, WebRTC real-time communication, cross-platform desktop application development, and cost-effective serverless AWS deployments.',
   ].join(' '),
+};
+
+export const projectsContent: SectionContent = {
+  heading: 'Projects & crafts',
+  description:
+    'Products I have built and shipped, platform work for clients, and open-source packages on npm.',
 };
 
 export const contactContent: ContactContent = {
@@ -46,8 +89,10 @@ export const contactContent: ContactContent = {
 
 export const experiences: Experience[] = [
   {
-    company: 'Vega Innovations — Colombo, Sri Lanka',
+    company: 'Vega Innovations',
+    location: 'Colombo, Sri Lanka',
     workMode: 'Hybrid',
+    current: true,
     roles: [
       {
         title: 'Senior Software Engineer',
@@ -90,7 +135,8 @@ export const experiences: Experience[] = [
     link: 'https://github.com/LMJayasundara',
   },
   {
-    company: 'Atlas Axillia Co. (Pvt) Ltd — Colombo, Sri Lanka',
+    company: 'Atlas Axillia Co. (Pvt) Ltd',
+    location: 'Colombo, Sri Lanka',
     workMode: 'On-site',
     roles: [
       {
@@ -108,6 +154,69 @@ export const experiences: Experience[] = [
   },
 ];
 
+// Live products, linked to their sites.
+export const products: Project[] = [
+  {
+    title: 'Clavda',
+    aka: ['clavda.com', 'Clavda remote device management'],
+    tagline: 'Remote control for every device, with zero open ports.',
+    label: 'clavda.com',
+    description:
+      'Remote device management with a browser terminal, remote file explorer, node-based connection flows (CFlow) and OTA file and firmware pushes. Devices dial out, so it works behind NAT and firewalls with no port forwarding or VPN. Runs on Linux, Raspberry Pi, ESP32, Windows and macOS, with 600+ devices connected.',
+    tech: [
+      'Next.js',
+      'NestJS',
+      'WebSocket',
+      'WebRTC',
+      'AWS Amplify Gen2',
+      'Cognito',
+      'ECS',
+      'ESP32 OTA',
+      'MCP',
+    ],
+    demo: 'https://clavda.com',
+    links: [{ label: 'Docs', href: 'https://clavda.com/docs' }],
+  },
+  {
+    title: 'Clavda Bot',
+    aka: ['ClavdaBot', 'bot.clavda.com'],
+    tagline: 'Your Clavda devices in Telegram and WhatsApp.',
+    label: 'bot.clavda.com',
+    description:
+      'A chat interface for Clavda: check device status, grab screenshots and ESP32 dashboard values, read log summaries and request reboots from Telegram or WhatsApp. Reboots need a confirmation code and admin approval, and access is scoped per site and per person.',
+    tech: ['Telegram Bot API', 'WhatsApp Cloud API', 'MCP', 'Signed webhooks', 'Secrets Manager'],
+    demo: 'https://bot.clavda.com',
+  },
+  {
+    title: 'OpenPrompt',
+    aka: ['Open Prompt', 'openprompt.tech'],
+    tagline: 'Every prompt, kept with the code it changed.',
+    label: 'openprompt.tech',
+    description:
+      'A desktop app and web workspace that captures the prompts sent to AI coding tools together with the code they changed, so a whole team shares one context. Includes push and pull for teams, an MCP server that gives agents project context, and Enhance for rewriting draft prompts. Works with Claude Code, Cursor, Codex, GitHub Copilot and Antigravity.',
+    tech: ['Desktop app', 'MCP server', 'Claude Code', 'Cursor', 'Codex', 'GitHub Copilot'],
+    demo: 'https://openprompt.tech',
+    links: [{ label: 'Docs', href: 'https://openprompt.tech/docs' }],
+  },
+  {
+    title: 'AI Pub',
+    aka: ['AIPub', 'AI-Pub', 'aipub.io'],
+    tagline: 'Find the right AI tools for what you are building.',
+    label: 'aipub.io',
+    description:
+      'An AI tool finder: describe a project or paste a website URL and get curated tool recommendations, comparisons and community insights. Ships with a free Chrome extension for one-click prompt enhancing in ChatGPT, Claude, Gemini and more.',
+    tech: ['Next.js', 'Chrome Extension', 'LLM recommendations'],
+    demo: 'https://www.aipub.io',
+    links: [
+      {
+        label: 'Chrome extension',
+        href: 'https://chromewebstore.google.com/detail/pkhnehcndkcmkjbmkkndphgphhcgpdom',
+      },
+    ],
+  },
+];
+
+// Client and platform work. These repositories are private, so there are no links.
 export const projects: Project[] = [
   {
     title: 'AWS Amplify Gen2 Full-Stack Application Platform',
@@ -126,8 +235,6 @@ export const projects: Project[] = [
       'S3',
       'Serverless',
     ],
-    github: 'https://github.com/LMJayasundara',
-    demo: 'https://github.com/LMJayasundara',
   },
   {
     title: 'Multi-Modal AI Conversational Chatbot Suite',
@@ -145,16 +252,12 @@ export const projects: Project[] = [
       'S3',
       'Serverless',
     ],
-    github: 'https://github.com/LMJayasundara',
-    demo: 'https://github.com/LMJayasundara',
   },
   {
     title: 'AWS Bedrock AgentCore Runtime & Memory Gateway',
     description:
       'Developed a custom serverless chatbot backend leveraging AWS Bedrock AgentCore runtime with persistent memory and gateway configuration, enabling stateful multi-turn AI conversations with low-latency serverless execution.',
     tech: ['Python 3', 'Amazon Bedrock', 'AWS AgentCore', 'AWS Lambda', 'Serverless'],
-    github: 'https://github.com/LMJayasundara',
-    demo: 'https://github.com/LMJayasundara',
   },
   {
     title: 'Swagger-Integrated API-Aware AI Chatbot',
@@ -171,8 +274,6 @@ export const projects: Project[] = [
       'OpenAPI/Swagger',
       'Serverless',
     ],
-    github: 'https://github.com/LMJayasundara',
-    demo: 'https://github.com/LMJayasundara',
   },
   {
     title: 'AI-Powered Interview Agent Platform',
@@ -189,8 +290,6 @@ export const projects: Project[] = [
       'Lambda',
       'Serverless',
     ],
-    github: 'https://github.com/LMJayasundara',
-    demo: 'https://github.com/LMJayasundara',
   },
   {
     title: 'Intelligent Automated Recruitment Platform',
@@ -207,26 +306,6 @@ export const projects: Project[] = [
       'AWS Amplify Gen2',
       'Serverless',
     ],
-    github: 'https://github.com/LMJayasundara',
-    demo: 'https://github.com/LMJayasundara',
-  },
-  {
-    title: 'Secure Remote Device Management Platform',
-    description:
-      'Developed a remote device management solution providing secure terminal access, file manager, real-time system performance monitoring, log management, and configurable alarms — over WebRTC and WebSocket with enterprise user management.',
-    tech: [
-      'Next.js',
-      'NestJS',
-      'AWS Amplify Gen2',
-      'Cognito',
-      'ECS',
-      'WebRTC',
-      'WebSocket',
-      'S3',
-      'Serverless',
-    ],
-    github: 'https://github.com/LMJayasundara',
-    demo: 'https://github.com/LMJayasundara',
   },
   {
     title: 'Custom Open-Source Text-to-Speech Engine for AI Agents',
@@ -241,8 +320,6 @@ export const projects: Project[] = [
       'AWS Lambda',
       'Serverless',
     ],
-    github: 'https://github.com/LMJayasundara',
-    demo: 'https://github.com/LMJayasundara',
   },
   {
     title: 'Production-Grade Serverless Next.js Website with WAF & SEO',
@@ -259,7 +336,36 @@ export const projects: Project[] = [
       'Open Graph',
       'Serverless',
     ],
-    github: 'https://github.com/LMJayasundara',
-    demo: 'https://github.com/LMJayasundara',
+  },
+];
+
+// Open-source packages published on npm (user: jayasundara).
+export const packages: Project[] = [
+  {
+    title: 'cashcode-nodejs',
+    label: 'v1.0.15',
+    description:
+      'Node.js driver for the CashCode MSM-3024 bill validator. An event-based API for device status, power, cassette and hold states, and the escrow, stack and return steps of accepting cash.',
+    tech: ['Node.js', 'Serial', 'Hardware'],
+    npm: 'cashcode-nodejs',
+    github: 'https://github.com/LMJayasundara/cashcode_npm',
+  },
+  {
+    title: 'random-nodejs',
+    label: 'v1.0.9',
+    description:
+      'A small, flexible library for random numbers and strings: floats, booleans with a threshold, integers in a range, options, multiples, capitalised strings and words. Works in Node.js and the browser.',
+    tech: ['JavaScript', 'Node.js', 'Browser'],
+    npm: 'random-nodejs',
+    github: 'https://github.com/LMJayasundara/random-nodejs',
+  },
+  {
+    title: 'augment-nodejs',
+    label: 'v1.0.1',
+    description:
+      'Image augmentation for machine learning in JavaScript, built on opencv4nodejs: blur, intensity, flip, grayscale, rotate, zoom, crop and padding for generating training data.',
+    tech: ['Node.js', 'OpenCV', 'Machine learning'],
+    npm: 'augment-nodejs',
+    github: 'https://github.com/LMJayasundara/augment-nodejs',
   },
 ];

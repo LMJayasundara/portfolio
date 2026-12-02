@@ -1,11 +1,13 @@
 import { Metadata } from 'next';
 import { baseUrl } from '@/constants';
-import Projects from '@/components/projects';
+import { ProjectGroup } from '@/components/projects';
+import { SectionHeading } from '@/components/section-heading';
+import { packages, products, projects, projectsContent } from '@/data';
 
 export const metadata: Metadata = {
-  title: 'Projects | Lahiru Jayasundara',
+  title: 'Projects: Clavda, OpenPrompt, AI Pub | Lahiru Madushan',
   description:
-    'Selected software engineering projects by Lahiru Jayasundara, including AI agents, AWS serverless platforms, and production-grade full-stack applications.',
+    'Products, client work and open-source packages by Lahiru Madushan Jayasundara, including Clavda, Clavda Bot, OpenPrompt, AI Pub, AI agents, AWS serverless platforms and npm packages.',
   keywords: [
     'Lahiru projects',
     'Madushan projects',
@@ -17,23 +19,28 @@ export const metadata: Metadata = {
     'AI projects',
     'AWS serverless projects',
     'Next.js portfolio projects',
+    'Clavda',
+    'Clavda Bot',
+    'OpenPrompt',
+    'AI Pub',
+    'npm packages',
   ],
   openGraph: {
-    title: 'Projects | Lahiru Jayasundara',
+    title: 'Projects: Clavda, OpenPrompt, AI Pub | Lahiru Madushan',
     description:
-      'Explore highlighted projects by Lahiru Jayasundara across AI, serverless architectures, and full‑stack web development.',
-    siteName: 'Lahiru Portfolio',
-    images: [`${baseUrl}/open-garph.png`],
+      'Explore highlighted projects by Lahiru Madushan Jayasundara across AI, serverless architectures, and full‑stack web development.',
+    siteName: 'Lahiru Madushan',
+    images: [`${baseUrl}/og-image.png`],
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Projects | Lahiru Jayasundara',
+    title: 'Projects: Clavda, OpenPrompt, AI Pub | Lahiru Madushan',
     description:
-      'Highlighted AI, serverless, and full‑stack software projects by Lahiru Jayasundara.',
+      'Highlighted AI, serverless, and full‑stack software projects by Lahiru Madushan Jayasundara.',
     creator: '@lahirujayasundara',
-    images: [`${baseUrl}/open-garph.png`],
+    images: [`${baseUrl}/og-image.png`],
   },
   robots: {
     index: true,
@@ -54,10 +61,34 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <section className="flex flex-1 flex-col items-center justify-start pt-12 pb-16">
-      <div className="mx-auto w-full max-w-5xl px-6 md:px-12 lg:px-24">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Projects &amp; Crafts</h1>
-        <Projects />
+    <section className="flex flex-1 flex-col">
+      <div className="mx-auto w-full max-w-4xl px-6 pt-12 pb-24 sm:pt-20">
+        <SectionHeading
+          as="h1"
+          index="03"
+          eyebrow="Projects"
+          title={projectsContent.heading}
+          description={projectsContent.description}
+        />
+        <div className="space-y-16">
+          <ProjectGroup
+            title="Products"
+            description="Live products I have designed, built and shipped."
+            items={products}
+            demoLabel="Visit site"
+          />
+          <ProjectGroup
+            title="Open source"
+            description="Packages published on npm."
+            items={packages}
+          />
+          <ProjectGroup
+            prefix="W"
+            title="Client & platform work"
+            description="Platforms built for clients and employers. The code is private, so these have no public links."
+            items={projects}
+          />
+        </div>
       </div>
     </section>
   );

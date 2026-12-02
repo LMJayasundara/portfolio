@@ -2,11 +2,12 @@ import { Metadata } from 'next';
 import { contactContent } from '@/data';
 import { baseUrl } from '@/constants';
 import ContactForm from '@/components/contact';
+import { SectionHeading } from '@/components/section-heading';
 
 export const metadata: Metadata = {
-  title: 'Contact | Lahiru Jayasundara',
+  title: 'Contact | Lahiru Madushan Jayasundara',
   description:
-    'Contact Lahiru Jayasundara for software engineering opportunities, collaborations, or questions about AI, serverless, and full‑stack projects.',
+    'Contact Lahiru Madushan Jayasundara for software engineering opportunities, collaborations, or questions about AI, serverless, and full‑stack projects.',
   keywords: [
     'contact Lahiru',
     'contact Madushan',
@@ -19,21 +20,21 @@ export const metadata: Metadata = {
     'AI engineer contact',
   ],
   openGraph: {
-    title: 'Contact | Lahiru Jayasundara',
+    title: 'Contact | Lahiru Madushan Jayasundara',
     description:
-      'Reach out to Lahiru Jayasundara for collaboration, consulting, or new software engineering opportunities.',
-    siteName: 'Lahiru Portfolio',
-    images: [`${baseUrl}/open-garph.png`],
+      'Reach out to Lahiru Madushan Jayasundara for collaboration, consulting, or new software engineering opportunities.',
+    siteName: 'Lahiru Madushan',
+    images: [`${baseUrl}/og-image.png`],
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact | Lahiru Jayasundara',
+    title: 'Contact | Lahiru Madushan Jayasundara',
     description:
-      'Get in touch with software engineer Lahiru Jayasundara for new opportunities and collaborations.',
+      'Get in touch with software engineer Lahiru Madushan Jayasundara for new opportunities and collaborations.',
     creator: '@lahirujayasundara',
-    images: [`${baseUrl}/open-garph.png`],
+    images: [`${baseUrl}/og-image.png`],
   },
   robots: {
     index: true,
@@ -54,18 +55,16 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="flex flex-1 flex-col items-center justify-start pt-12 pb-16">
-      <div className="mx-auto w-full max-w-5xl px-6 md:px-12 lg:px-24">
-        <div className="space-y-3">
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            {contactContent.heading}
-          </h1>
-          <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-            {contactContent.description}
-          </p>
-        </div>
-
-        <div className="mt-8">
+    <section className="flex flex-1 flex-col">
+      <div className="mx-auto w-full max-w-4xl px-6 pt-12 pb-24 sm:pt-20">
+        <SectionHeading
+          as="h1"
+          index="04"
+          eyebrow="Contact"
+          title={contactContent.heading}
+          description={contactContent.description}
+        />
+        <div className="max-w-2xl">
           <ContactForm />
         </div>
       </div>

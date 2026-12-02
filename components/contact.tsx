@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Send } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
 import {
   Form,
   FormControl,
@@ -34,6 +35,15 @@ const defaultValues: z.infer<typeof formSchema> = {
   email: '',
   message: '',
 };
+
+// Every field reserves one 20px message row, so errors never shift the layout.
+function FieldMessage() {
+  return (
+    <div className="min-h-5">
+      <FormMessage className="text-[13px] leading-5" />
+    </div>
+  );
+}
 
 export default function ContactForm() {
   const form = useForm<z.infer<typeof formSchema>>({
@@ -78,28 +88,26 @@ export default function ContactForm() {
   };
 
   return (
-    <Card className="w-full rounded-xl border border-border/60 bg-card/60 shadow-sm">
-      <CardHeader className="border-b border-border/60 pb-4">
-        <CardTitle className="text-base font-medium text-muted-foreground">
+    <Card className="w-full gap-0 py-0">
+      <CardHeader className="border-b px-6 py-5 [.border-b]:pb-5">
+        <CardDescription>
           Please, fill out the form below and I&apos;ll get back to you as soon as possible.
-        </CardTitle>
+        </CardDescription>
       </CardHeader>
-      <CardContent className="pt-6">
+      <CardContent className="p-6">
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-6">
-            <div className="flex flex-col gap-4 md:flex-row">
+          <form noValidate onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-1">
+            <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
               <FormField
                 control={form.control}
                 name="firstName"
                 render={({ field }) => (
-                  <FormItem className="flex-auto">
+                  <FormItem>
                     <FormLabel>First name</FormLabel>
                     <FormControl>
-                      <Input {...field} />
+                      <Input autoComplete="given-name" {...field} />
                     </FormControl>
-                    <div className="min-h-[1.25rem]">
-                      <FormMessage />
-                    </div>
+                    <FieldMessage />
                   </FormItem>
                 )}
               />
@@ -107,14 +115,12 @@ export default function ContactForm() {
                 control={form.control}
                 name="lastName"
                 render={({ field }) => (
-                  <FormItem className="flex-auto">
+                  <FormItem>
                     <FormLabel>Last name</FormLabel>
                     <FormControl>
-                      <Input {...field} />
+                      <Input autoComplete="family-name" {...field} />
                     </FormControl>
-                    <div className="min-h-[1.25rem]">
-                      <FormMessage />
-                    </div>
+                    <FieldMessage />
                   </FormItem>
                 )}
               />
@@ -127,11 +133,14 @@ export default function ContactForm() {
                 <FormItem>
                   <FormLabel>Email</FormLabel>
                   <FormControl>
-                    <Input {...field} />
+                    <Input
+                      type="email"
+                      autoComplete="email"
+                      placeholder="you@company.com"
+                      {...field}
+                    />
                   </FormControl>
-                  <div className="min-h-[1.25rem]">
-                    <FormMessage />
-                  </div>
+                  <FieldMessage />
                 </FormItem>
               )}
             />
@@ -143,18 +152,17 @@ export default function ContactForm() {
                 <FormItem>
                   <FormLabel>Message</FormLabel>
                   <FormControl>
-                    <Textarea {...field} className="resize-none" />
+                    <Textarea maxLength={500} className="resize-y" {...field} />
                   </FormControl>
-                  <div className="min-h-[1.25rem]">
-                    <FormMessage />
-                  </div>
+                  <FieldMessage />
                 </FormItem>
               )}
             />
 
-            <div className="flex justify-end">
-              <Button type="submit" size="sm" disabled={submitting}>
-                {submitting ? 'Sending...' : 'Submit'}
+            <div className="flex justify-end pt-2">
+              <Button type="submit" disabled={submitting}>
+                {!submitting && <Send />}
+                {submitting ? 'Sending…' : 'Send message'}
               </Button>
             </div>
           </form>

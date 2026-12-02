@@ -1,27 +1,24 @@
 import Link from 'next/link';
+import { avatar, navItems } from '@/constants';
 
 const Footer = () => {
   return (
-    <footer className="w-full border-t bg-background">
-      <div className="mx-auto w-full max-w-5xl px-6 md:px-12 lg:px-24 py-8">
-        <div className="flex flex-col items-center justify-between gap-4 text-sm text-muted-foreground sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} • Lahiru Jayasundara — All rights reserved.</p>
-          <nav className="flex items-center gap-4">
-            <Link href="/" className="hover:text-foreground">
-              About
-            </Link>
-            <span>|</span>
-            <Link href="/career" className="hover:text-foreground">
-              Career
-            </Link>
-            <span>|</span>
-            <Link href="/projects" className="hover:text-foreground">
-              Projects
-            </Link>
-            <span>|</span>
-            <Link href="/contact" className="hover:text-foreground">
-              Contact
-            </Link>
+    <footer className="w-full">
+      <div className="mx-auto w-full max-w-4xl px-6">
+        <div className="flex flex-col items-center justify-between gap-4 border-t py-8 font-mono text-[13px] leading-5 text-muted-foreground sm:flex-row">
+          <p>
+            &copy; {new Date().getFullYear()} {avatar.name}. All rights reserved.
+          </p>
+          <nav aria-label="Footer" className="flex flex-wrap items-center gap-5">
+            {navItems.map(item => (
+              <Link
+                key={item.url}
+                href={item.url}
+                className="rounded-sm transition-colors duration-150 outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {item.title}
+              </Link>
+            ))}
           </nav>
         </div>
       </div>

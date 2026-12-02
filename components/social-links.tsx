@@ -1,25 +1,32 @@
-'use client';
-
 import { links } from '@/constants';
-import { useIsMobile } from '@/lib/use-mobile';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
-export function SocialLinks() {
-  const isMobile = useIsMobile();
+type SocialLinksProps = {
+  /** Icon-only buttons (the hero). Otherwise labels show from the sm breakpoint up. */
+  compact?: boolean;
+  className?: string;
+};
 
+export function SocialLinks({ compact = false, className }: SocialLinksProps) {
   return (
-    <div className="flex flex-wrap justify-start gap-3 pt-4">
-      {links.map(link => (
-        <a
-          key={link.title}
-          href={link.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
-        >
-          <link.icon className="h-4 w-4" />
-          {!isMobile && <span>{link.title}</span>}
-        </a>
-      ))}
+    <div className={cn('flex flex-wrap items-center gap-2', className)}>
+      {links.map(link => {
+        const external = /^https?:/.test(link.url);
+        return (
+          <Button key={link.title} variant="outline" size={compact ? 'icon-lg' : 'default'} asChild>
+            <a
+              href={link.url}
+              aria-label={link.title}
+              title={link.title}
+              {...(external ? { target: '_blank', rel: 'me noopener noreferrer' } : {})}
+            >
+              <link.icon />
+              {!compact && <span className="hidden sm:inline">{link.title}</span>}
+            </a>
+          </Button>
+        );
+      })}
     </div>
   );
 }

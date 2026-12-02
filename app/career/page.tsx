@@ -1,11 +1,13 @@
 import { Metadata } from 'next';
 import { baseUrl } from '@/constants';
 import Career from '@/components/career';
+import { SectionHeading } from '@/components/section-heading';
+import { careerContent } from '@/data';
 
 export const metadata: Metadata = {
-  title: 'Career | Lahiru Jayasundara',
+  title: 'Career | Lahiru Madushan Jayasundara',
   description:
-    'Professional career timeline of Lahiru Jayasundara, covering software engineering roles, IoT work, and experience with AWS, AI, and real-time systems.',
+    'Professional career timeline of Lahiru Madushan Jayasundara, covering software engineering roles, IoT work, and experience with AWS, AI, and real-time systems.',
   keywords: [
     'Lahiru career',
     'Madushan career',
@@ -18,20 +20,21 @@ export const metadata: Metadata = {
     'AWS AI engineer career',
   ],
   openGraph: {
-    title: 'Career | Lahiru Jayasundara',
+    title: 'Career | Lahiru Madushan Jayasundara',
     description:
-      'Review the professional experience and career history of software engineer Lahiru Jayasundara.',
-    siteName: 'Lahiru Portfolio',
-    images: [`${baseUrl}/open-garph.png`],
+      'Review the professional experience and career history of software engineer Lahiru Madushan Jayasundara.',
+    siteName: 'Lahiru Madushan',
+    images: [`${baseUrl}/og-image.png`],
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Career | Lahiru Jayasundara',
-    description: 'Career highlights and experience of software engineer Lahiru Jayasundara.',
+    title: 'Career | Lahiru Madushan Jayasundara',
+    description:
+      'Career highlights and experience of software engineer Lahiru Madushan Jayasundara.',
     creator: '@lahirujayasundara',
-    images: [`${baseUrl}/open-garph.png`],
+    images: [`${baseUrl}/og-image.png`],
   },
   robots: {
     index: true,
@@ -52,9 +55,15 @@ export const metadata: Metadata = {
 
 export default function CareerPage() {
   return (
-    <section className="flex flex-1 flex-col items-center justify-start pt-12 pb-16">
-      <div className="mx-auto w-full max-w-5xl px-6 md:px-12 lg:px-24">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Career &amp; Works</h1>
+    <section className="flex flex-1 flex-col">
+      <div className="mx-auto w-full max-w-4xl px-6 pt-12 pb-24 sm:pt-20">
+        <SectionHeading
+          as="h1"
+          index="02"
+          eyebrow="Career"
+          title={careerContent.heading}
+          description={careerContent.description}
+        />
         <Career />
       </div>
     </section>

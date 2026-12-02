@@ -9,19 +9,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --font-serif: var(--font-instrument-serif);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -38,6 +26,13 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-volt: var(--volt);
+  --color-volt-foreground: var(--volt-foreground);
+  --color-volt-text: var(--volt-text);
+  --color-volt-muted: var(--volt-muted);
+  --color-highlight: var(--highlight);
+  --shadow-float: var(--elevation-float);
+  --shadow-glow: var(--elevation-glow);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -47,80 +42,131 @@
   --radius-4xl: calc(var(--radius) + 16px);
 }
 
+/*
+ * Lahiru Jayasundara design system.
+ * Warm charcoal and cream (from the Open Graph card) plus one accent, volt.
+ * Volt is a fill; use volt-text when the accent has to be read as text.
+ */
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: #fffcf4;
+  --foreground: #1e1b1b;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary: #1e1b1b;
+  --primary-foreground: #fffcf4;
+  --secondary: #f3efe4;
+  --secondary-foreground: var(--foreground);
+  --muted: #f3efe4;
+  --muted-foreground: #67615a;
+  --accent: #f3efe4;
+  --accent-foreground: var(--foreground);
+  --destructive: #c03221;
+  --border: #e8e2d4;
+  --input: #958d80;
+  --ring: var(--volt-text);
+  --volt: #c9f24d;
+  --volt-foreground: #1e1b1b;
+  --volt-text: #4a6608;
+  --volt-muted: #eef7cf;
+  --highlight: var(--volt);
+  --grid-dot: rgba(30, 27, 27, 0.16);
+  --elevation-float: 0 12px 32px -12px rgba(30, 27, 27, 0.18);
+  --elevation-glow: inset 0 0 0 1px rgba(30, 27, 27, 0.12);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #1e1b1b;
+  --foreground: #fffcf4;
+  --card: #252221;
+  --popover: #252221;
+  --primary: #fffcf4;
+  --primary-foreground: #1e1b1b;
+  --secondary: #2e2b2a;
+  --muted: #2e2b2a;
+  --muted-foreground: #aaa399;
+  --accent: #2e2b2a;
+  --destructive: #ff8a73;
+  --border: #3a3534;
+  --input: #756e66;
+  --volt-text: #c9f24d;
+  --volt-muted: #2f3516;
+  --highlight: #3d4a12;
+  --grid-dot: rgba(255, 252, 244, 0.09);
+  --elevation-float: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  --elevation-glow: 0 0 0 1px rgba(201, 242, 77, 0.25), 0 8px 28px -10px rgba(201, 242, 77, 0.55);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   body {
     @apply bg-background text-foreground;
+  }
+  ::selection {
+    background-color: var(--volt);
+    color: var(--volt-foreground);
+  }
+}
+
+@layer components {
+  /* Hero texture: a dot grid at 24px, faded out from the top left. */
+  .dot-grid {
+    background-image: radial-gradient(circle, var(--grid-dot) 1.2px, transparent 1.6px);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 75% at 20% 30%, #000 25%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 75% at 20% 30%, #000 25%, transparent 75%);
+  }
+
+  /* Hidden layer: the dots under the pointer light up (see components/dot-grid.tsx). */
+  .dot-grid-glow {
+    background-image: radial-gradient(circle, var(--volt-text) 1.6px, transparent 2px);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(
+      180px circle at var(--x, -999px) var(--y, -999px),
+      #000 0%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      180px circle at var(--x, -999px) var(--y, -999px),
+      #000 0%,
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  [data-active='true'] > .dot-grid-glow {
+    opacity: 1;
+  }
+
+  /* Marker band under one key phrase per view. */
+  .highlight {
+    background: linear-gradient(
+      transparent 52%,
+      var(--highlight) 52%,
+      var(--highlight) 94%,
+      transparent 94%
+    );
+    color: var(--foreground);
+    font-weight: 500;
+    padding: 0 3px;
+    margin: 0 -1px;
+    border-radius: 2px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Mono label above a title: "02 / CAREER". */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
   }
 }

@@ -3,18 +3,10 @@ import { baseUrl } from '@/constants';
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: ['/', '/career', '/projects', '/contact'],
-        disallow: ['/api', '/amplify', '/_next', '/_static'],
-      },
-      {
-        userAgent: 'Googlebot',
-        allow: ['/', '/career', '/projects', '/contact'],
-        disallow: ['/api', '/amplify', '/_next', '/_static'],
-      },
-    ],
+    // One rule for every crawler, AI search bots (GPTBot, ClaudeBot, PerplexityBot,
+    // Google-Extended) included. /_next must stay crawlable or Google can't render pages.
+    rules: { userAgent: '*', allow: '/' },
     sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   };
 }
