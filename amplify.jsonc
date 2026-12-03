@@ -1,0 +1,11 @@
+// Amplify Gen 3 build. Gen 3 hosts the site but doesn't deploy the Gen 2 backend in amplify/:
+// the original Gen 2 app (d33w1a8psb5bts, see amplify.yml) still deploys it on every push.
+// This build only reads that backend's outputs (API URL, identity pool) into amplify_outputs.json.
+{
+  "name": "portfolio",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx ampx generate outputs --app-id d33w1a8psb5bts --branch master && npx @aws-amplifygen3/adapter-nextjs",
+    "output_directory": ".amplify"
+  }
+}
