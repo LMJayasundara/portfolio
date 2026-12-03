@@ -13,23 +13,14 @@ import {
 } from '@/components/ui/form';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
-import { client } from '@/lib/amplify-client';
+import { contactSchema, type ContactInput } from '@/lib/contact-schema';
+import { sendContactEmail } from '@/app/contact/actions';
 
-const formSchema = z.object({
-  firstName: z.string().min(1, { message: 'This field is required' }),
-  lastName: z.string().min(1, { message: 'This field is required' }),
-  email: z.string().email({
-    message: 'Please enter a valid email address',
-  }),
-  message: z.string().min(1, { message: 'This field is required' }).max(500),
-});
-
-const defaultValues: z.infer<typeof formSchema> = {
+const defaultValues: ContactInput = {
   firstName: '',
   lastName: '',
   email: '',
@@ -46,32 +37,21 @@ function FieldMessage() {
 }
 
 export default function ContactForm() {
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<ContactInput>({
+    resolver: zodResolver(contactSchema),
     defaultValues,
     mode: 'onTouched',
   });
   const [submitting, setSubmitting] = useState(false);
 
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+  const onSubmit = async (values: ContactInput) => {
     try {
       setSubmitting(true);
 
-      const { data, errors } = await client.queries.sendContactEmail({
-        firstName: values.firstName,
-        lastName: values.lastName,
-        email: values.email,
-        message: values.message,
-      });
+      const data = await sendContactEmail(values);
 
-      if (errors && errors.length > 0) {
-        console.error(errors);
-        toast.error('Something went wrong while sending your message.');
-        return;
-      }
-
-      if (!data?.success) {
-        toast.error(data?.message ?? 'Failed to send your message. Please try again.');
+      if (!data.success) {
+        toast.error(data.message);
         return;
       }
 

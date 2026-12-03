@@ -46,3 +46,12 @@ node_modules
 .amplify
 amplify_outputs*
 amplifyconfiguration*
+
+# amplify gen 3 (local secrets and settings)
+.secrets/
+amplify.local.json
+
+# claude code (this machine only)
+.claude/settings.local.json
+
+/amplify.local.json
